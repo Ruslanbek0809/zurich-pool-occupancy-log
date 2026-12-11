@@ -1,5 +1,7 @@
 # Zürich pool occupancy log
 
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=zurich-pool-guests)
+
 A scheduled log of the City of Zürich open-data feed of the **current** number of guests in its public pools.
 The source publishes only the latest snapshot and keeps no history; this repository keeps one, by fetching the feed every 15 minutes and appending it to monthly CSV files.
 
