@@ -28,7 +28,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
+      # A run can wait in the queue for hours. Without a ref, checkout takes the commit from
+      # when the run was queued; naming the branch takes its tip when the run starts.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
 
       - name: Log the feed every 15 minutes
         env:

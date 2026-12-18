@@ -31,6 +31,8 @@ while :; do
   if ! git push -q; then
     echo "PUSH FAILED, rebasing and trying once more."
     if ! { git pull -q --rebase && git push -q; }; then
+      # A stopped rebase leaves HEAD detached, and every later push and pull would fail.
+      git rebase --abort 2>/dev/null
       echo "PUSH FAILED AGAIN, the next slot retries."
     fi
   fi

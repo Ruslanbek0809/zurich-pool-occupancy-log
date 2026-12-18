@@ -1,0 +1,4 @@
+# The data files are append-only logs: when two runs append to the same file, keep both
+# sides' lines instead of stopping the rebase with a conflict.
+data/*.csv merge=union
+data/failures.log merge=union
